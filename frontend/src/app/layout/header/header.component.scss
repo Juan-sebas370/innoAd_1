@@ -1,0 +1,10 @@
+.app-header{
+  display:flex;
+  align-items:center;
+  padding:0 12px;
+  height:56px;
+  background: linear-gradient(135deg, #000434 0%, #0082B8 50%, #0082B8 100%);
+  color: #fff;
+}
+.brand{ font-weight:600; margin-left:12px; }
+.spacer{ flex:1 1 auto; }

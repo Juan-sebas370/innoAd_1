@@ -1,0 +1,120 @@
+<div class="crear-usuario-container">
+  <!-- Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <h1 class="page-title">
+        <i class="fas fa-user-plus icon-user-plus"></i>
+        <span class="gradient-text">Crear Nuevo Usuario</span>
+      </h1>
+      <p class="page-subtitle">Agrega un nuevo usuario al sistema InnoAd</p>
+    </div>
+    <div class="header-actions">
+      <button class="action-btn secondary" routerLink="/usuarios">
+      <i class="fas fa-arrow-left"></i>
+      Volver
+    </button>
+    </div>
+  </div>
+
+  <!-- Formulario -->
+  <div class="form-container">
+    <form class="user-form">
+      <!-- Información personal -->
+      <div class="form-section">
+        <h3 class="section-title">Información Personal</h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre</label>
+            <input type="text" placeholder="Ej: Juan" [(ngModel)]="usuario.nombre" name="nombre">
+          </div>
+          <div class="form-group">
+            <label>Apellido</label>
+            <input type="text" placeholder="Ej: Pérez" [(ngModel)]="usuario.apellido" name="apellido">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="usuario@innoad.com" [(ngModel)]="usuario.email" name="email">
+        </div>
+
+        <div class="form-group">
+          <label>Teléfono</label>
+          <input type="tel" placeholder="+57 300 123 4567" [(ngModel)]="usuario.telefono" name="telefono">
+        </div>
+      </div>
+
+      <!-- Configuración de cuenta -->
+      <div class="form-section">
+        <h3 class="section-title">Configuración de Cuenta</h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Contraseña</label>
+            <input type="password" placeholder="Mínimo 8 caracteres" [(ngModel)]="usuario.contrasena" name="contrasena">
+          </div>
+          <div class="form-group">
+            <label>Confirmar Contraseña</label>
+            <input type="password" placeholder="Repetir contraseña" [(ngModel)]="confirmarContrasena" name="confirmarContrasena">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Rol</label>
+            <select [(ngModel)]="usuario.rol" name="rol">
+              <option value="USER">Usuario</option>
+              <option value="MANAGER">Manager</option>
+              <option value="ADMIN">Administrador</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Estado</label>
+            <div class="toggle-switch">
+              <input type="checkbox" id="activo" [(ngModel)]="usuario.activo" name="activo">
+              <label for="activo" class="toggle-label">
+                <span class="toggle-slider"></span>
+                <span class="toggle-text">{{usuario.activo ? 'Activo' : 'Inactivo'}}</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vista previa -->
+      <div class="preview-section">
+        <h3 class="section-title">Vista Previa</h3>
+        <div class="user-preview">
+          <div class="preview-avatar">
+            <i class="fas fa-user"></i>
+          </div>
+          <div class="preview-info">
+            <h4>{{usuario.nombre || 'Nombre'}} {{usuario.apellido || 'Apellido'}}</h4>
+            <p>{{usuario.email || 'email@innoad.com'}}</p>
+            <div class="preview-badges">
+              <span class="role-badge" [ngClass]="usuario.rol.toLowerCase()">{{usuario.rol}}</span>
+              <span class="status-badge" [ngClass]="usuario.activo ? 'active' : 'inactive'">
+                {{usuario.activo ? 'Activo' : 'Inactivo'}}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botones de acción -->
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" routerLink="/usuarios">
+          Cancelar
+        </button>
+        <button type="button" class="btn-draft" (click)="guardarBorrador()">
+          Guardar Borrador
+        </button>
+        <button type="button" class="btn-primary" (click)="crearUsuario()">
+          <i class="fas fa-user-plus"></i>
+          Crear Usuario
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

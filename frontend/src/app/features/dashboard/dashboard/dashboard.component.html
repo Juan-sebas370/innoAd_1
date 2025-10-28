@@ -1,0 +1,90 @@
+<div class="dashboard-container">
+  <div class="header">
+    <h1 class="titulo">Bienvenido, Admin</h1>
+    <p class="fecha">Centro de control InnoAd - {{ getCurrentDate() }}</p>
+  </div>
+
+  <!-- Grid de Métricas -->
+  <div class="metricas">
+    <div class="tarjeta usuarios">
+      <h3>Usuarios</h3>
+      <p class="numero">{{ estadisticas.usuarios.total }}</p>
+      <p>{{ estadisticas.usuarios.nuevos }} nuevos • {{ estadisticas.usuarios.activos }} activos</p>
+    </div>
+
+    <div class="tarjeta campanas">
+      <h3>Campañas</h3>
+      <p class="numero">{{ estadisticas.campanas.activas }}</p>
+      <p>{{ estadisticas.campanas.total }} en total • {{ estadisticas.campanas.efectividad }}% efectividad</p>
+    </div>
+
+    <div class="tarjeta dispositivos">
+      <h3>Dispositivos</h3>
+      <p class="numero">{{ estadisticas.dispositivos.conectados }}</p>
+      <p>{{ estadisticas.dispositivos.desconectados }} desconectados</p>
+    </div>
+
+    <div class="tarjeta analytics">
+      <h3>Analytics</h3>
+      <p class="numero">{{ estadisticas.analytics.impresiones | number }}</p>
+      <p>{{ estadisticas.analytics.clics }} clics • {{ estadisticas.analytics.conversion }}% conversión</p>
+    </div>
+  </div>
+
+  <div class="graficos">
+  <!-- Gráfico de Barras -->
+  <div class="grafico-campanas">
+    <h3>Rendimiento de Campañas</h3>
+    <canvas baseChart
+        [data]="barChartData"
+        [type]="barChartType"
+        [legend]="true"
+        [options]="{ responsive: true }">
+    </canvas>
+  </div>
+
+  <!-- Gráfico de Línea -->
+  <div class="grafico-impresiones">
+    <h3>Impresiones por Pantalla</h3>
+    <canvas baseChart
+        [data]="lineChartData"
+        [type]="lineChartType"
+        [legend]="true"
+        [options]="{ responsive: true }">
+    </canvas>
+  </div>
+</div>
+
+
+  <!-- Acceso Rápido -->
+  <div class="acceso-rapido">
+    <h2>Acceso Rápido</h2>
+    <div class="acciones">
+      <button routerLink="/usuarios">👥 Usuarios</button>
+      <button routerLink="/campanas">📢 Nueva Campaña</button>
+      <button routerLink="/dispositivos">🖥️ Dispositivos</button>
+      <button routerLink="/reportes">📊 Reportes</button>
+    </div>
+  </div>
+
+  <!-- Actividad Reciente -->
+  <div class="actividad">
+    <h2>Actividad Reciente</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Usuario</th>
+          <th>Acción</th>
+          <th>Fecha</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of actividadReciente">
+          <td>{{ item.usuario }}</td>
+          <td>{{ item.accion }}</td>
+          <td>{{ item.fecha }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

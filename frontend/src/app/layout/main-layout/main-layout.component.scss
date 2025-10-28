@@ -1,0 +1,11 @@
+/* Basic layout styles for main layout */
+.sidenav-container {
+  height: 100vh;
+}
+.main-content {
+  padding: 0px;
+  min-height: calc(100vh - 64px - 56px); /* header + footer */
+}
+.sidenav {
+  width: 240px;
+}

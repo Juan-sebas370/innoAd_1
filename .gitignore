@@ -1,0 +1,43 @@
+# Compilados y dependencias
+/target/
+/.gradle/
+/.idea/
+/node_modules/
+/frontend/.angular/
+/frontend/package-lock.json
+/backend/microservicio-usuarios/target/
+/backend/microservicio-dispositivos/target/
+/python-ia/__pycache__/
+/raspberry-cliente/__pycache__/
+/raspberry-cliente/*.pyc
+
+# Maven wrapper
+/.mvn/wrapper/
+/mvnw
+/mvnw.cmd
+
+# Logs y temporales
+*.log
+*.tmp
+*.bak
+*.swp
+logs/
+**/logs/
+
+# Archivos de base de datos de ejemplo
+/database/*.sql
+!/database/init.sql       # si lo necesitas como plantilla
+/database/*.backup.sql
+
+# Configuración de IDE
+.vscode/
+/*.code-workspace
+
+# Entornos y secretos
+*.env
+*.env.local
+
+# Otros generados
+/*.jar
+/*.exe
+/*.dll

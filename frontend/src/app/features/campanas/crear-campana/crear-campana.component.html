@@ -1,0 +1,121 @@
+<div class="crear-campaña-container">
+      
+      <!-- Header -->
+      <div class="page-header">
+        <div class="header-content">
+          <h1 class="page-title">
+            <i class="fas fa-plus-circle"></i>
+            <span class="gradient-text">Crear Nueva Campaña</span>
+          </h1>
+          <p class="page-subtitle">Configura tu campaña publicitaria</p>
+        </div>
+        <div class="header-actions">
+          <button class="action-btn secondary" routerLink="/campañas">
+            <i class="fas fa-arrow-left"></i>
+            Volver
+          </button>
+        </div>
+      </div>
+
+      <!-- Formulario -->
+      <div class="form-container">
+        <form class="campaign-form">
+          
+          <!-- Información básica -->
+          <div class="form-section">
+            <h3 class="section-title">Información Básica</h3>
+            
+            <div class="form-group">
+              <label>Nombre de la Campaña</label>
+              <input type="text" placeholder="Ej: Campaña Navidad 2025" [(ngModel)]="campana.nombre" name="nombre">
+            </div>
+            
+            <div class="form-group">
+              <label>Descripción</label>
+              <textarea rows="3" placeholder="Describe el objetivo de tu campaña..." [(ngModel)]="campana.descripcion" name="descripcion"></textarea>
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label>Fecha de Inicio</label>
+                <input type="date" [(ngModel)]="campana.fechaInicio" name="fechaInicio">
+              </div>
+              <div class="form-group">
+                <label>Fecha de Fin</label>
+                <input type="date" [(ngModel)]="campana.fechaFin" name="fechaFin">
+              </div>
+            </div>
+          </div>
+          
+          <!-- Configuración -->
+          <div class="form-section">
+            <h3 class="section-title">Configuración</h3>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label>Presupuesto Total</label>
+                <input type="number" placeholder="0" [(ngModel)]="campana.presupuesto" name="presupuesto">
+              </div>
+              <div class="form-group">
+                <label>Plataforma</label>
+                <select [(ngModel)]="campana.plataforma" name="plataforma">
+                  <option value="Google Ads">Google Ads</option>
+                  <option value="Facebook Ads">Facebook Ads</option>
+                  <option value="Instagram Ads">Instagram Ads</option>
+                  <option value="YouTube Ads">YouTube Ads</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label>Objetivo de la Campaña</label>
+              <select [(ngModel)]="campana.objetivo" name="objetivo">
+                <option value="conversiones">Conversiones</option>
+                <option value="trafico">Tráfico al sitio web</option>
+                <option value="reconocimiento">Reconocimiento de marca</option>
+                <option value="ventas">Ventas directas</option>
+              </select>
+            </div>
+          </div>
+          
+          <!-- Vista previa -->
+          <div class="preview-section">
+            <h3 class="section-title">Vista Previa</h3>
+            <div class="campaign-preview">
+              <div class="preview-card">
+                <div class="preview-header">
+                  <span class="preview-status">Borrador</span>
+                </div>
+                <h4>{{campana.nombre || 'Nombre de la campaña'}}</h4>
+                <p>{{campana.descripcion || 'Descripción de la campaña'}}</p>
+                <div class="preview-stats">
+                  <div class="preview-stat">
+                    <span>Presupuesto</span>
+                    <span>\${{campana.presupuesto || 0 | number}}</span>
+                  </div>
+                  <div class="preview-stat">
+                    <span>Duración</span>
+                    <span>{{getDuracion()}} días</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Botones de acción -->
+          <div class="form-actions">
+            <button type="button" class="btn-secondary" routerLink="/campañas">
+              Cancelar
+            </button>
+            <button type="button" class="btn-draft" (click)="guardarBorrador()">
+              Guardar Borrador
+            </button>
+            <button type="button" class="btn-primary" (click)="crearCampana()">
+              <i class="fas fa-rocket"></i>
+              Crear Campaña
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </div>
